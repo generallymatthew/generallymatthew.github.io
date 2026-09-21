@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>A Fact Label for AI Agents: Open-Source Checks on What Agents Say About Data: Matthew Barton</title>
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta name="description" content="What happens when you build media literacy into the product: factlabel, an open-source fact label for AI agents that shows sources, shows uncertainty, and keeps humans in charge.">
+  <link href="../images/favicon.png" rel="shortcut icon" type="image/x-icon">
+  <link href="../images/webclip.png" rel="apple-touch-icon">
+  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
+  <script>WebFont.load({ google: { families: ["Great Vibes:400", "Open Sans:300,400,700", "Bitter:400,400i,700"] } });</script>
+  <style>
+    /* ─── Focus visibility (a11y) ───────────────────── */
+    a:focus-visible, button:focus-visible, .nav-hamburger:focus-visible {
+      outline: 2px solid #0e0c0c;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    a { text-decoration: none; }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f7f7f7;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    .page {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 1080px;
+    }
+
+    /* ─── Hero ───────────────────────────────────────────────── */
+    .case-hero {
+      width: 100%;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 56px 64px;
+      background: #98e5e6;
+    }
+
+    .case-hero__eyebrow {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #0e0c0c;
+      opacity: 0.5;
+      margin-bottom: 12px;
+    }
+
+    .case-hero__title {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #0e0c0c;
+      margin-bottom: 8px;
+      max-width: 640px;
+    }
+
+    /* ─── Sections ───────────────────────────────────────────── */
+    .section-full {
+      width: 100%;
+      padding: 64px;
+      background: #fff;
+    }
+
+    .section-full--gray {
+      background: #ebebeb;
+    }
+
+    .section-label {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0e0c0c;
+      margin-bottom: 16px;
+    }
+
+    .section-sublabel {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fe204a;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      margin-top: 32px;
+    }
+
+    .section-sublabel:first-of-type { margin-top: 0; }
+
+    .section-body {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 16px;
+      line-height: 28px;
+      color: #0e0c0c;
+      margin-bottom: 16px;
+      max-width: 720px;
+    }
+
+    .section-body a, .content-list a {
+      color: #087274;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .section-body a:hover, .content-list a:hover { color: #0e0c0c; }
+
+    .section-body code {
+      font-family: Menlo, Consolas, monospace;
+      font-size: 14px;
+      background: #f0f0f0;
+      border-radius: 3px;
+      padding: 1px 5px;
+    }
+
+    .section-full--gray .section-body code { background: #fff; }
+
+    /* ─── Quotes ─────────────────────────────────────────────── */
+    .agent-quote {
+      font-family: 'Bitter', serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 30px;
+      color: #0e0c0c;
+      border-left: 4px solid #0cc4c6;
+      background: #fff;
+      padding: 20px 24px;
+      margin: 8px 0 24px;
+      max-width: 720px;
+    }
+
+    .pull-quote {
+      font-family: 'Bitter', serif;
+      font-style: italic;
+      font-size: 22px;
+      line-height: 34px;
+      color: #0e0c0c;
+      max-width: 640px;
+      margin: 32px 0;
+    }
+
+    .pull-quote__caption {
+      font-family: 'Open Sans', sans-serif;
+      font-style: normal;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #087274;
+      margin-top: 12px;
+    }
+
+    /* ─── Pillar cards ───────────────────────────────────────── */
+    .pillars-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-top: 8px;
+    }
+
+    .pillar-card {
+      flex: 1;
+      min-width: 200px;
+      background: #fff;
+      border-left: 4px solid #0cc4c6;
+      padding: 24px;
+    }
+
+    .pillar-card__value {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fe204a;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card__label {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px;
+      line-height: 22px;
+      color: #0e0c0c;
+      font-weight: 700;
+    }
+
+    .pillar-card__text {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px;
+      line-height: 22px;
+      color: #0e0c0c;
+      margin-top: 8px;
+    }
+
+    /* ─── Content list ──────────────────────────────────────── */
+    .content-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+    }
+
+    .content-list li {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 16px;
+      line-height: 28px;
+      color: #0e0c0c;
+      padding-left: 24px;
+      margin-bottom: 12px;
+      position: relative;
+      max-width: 720px;
+    }
+
+    .content-list li::before {
+      content: '\2022';
+      position: absolute;
+      left: 0;
+      color: #087274;
+      font-weight: 700;
+    }
+
+    .content-list--numbered { counter-reset: lesson; }
+
+    .content-list--numbered li { padding-left: 32px; }
+
+    .content-list--numbered li::before {
+      counter-increment: lesson;
+      content: counter(lesson) '.';
+    }
+
+    .content-list li strong {
+      color: #0e0c0c;
+    }
+
+    /* ─── Figures ────────────────────────────────────────────── */
+    .essay-figure {
+      margin: 24px 0 8px;
+      max-width: 880px;
+    }
+
+    .essay-figure a { display: block; }
+
+    .essay-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+
+    .essay-figure figcaption {
+      font-family: 'Bitter', serif;
+      font-style: italic;
+      font-size: 14px;
+      line-height: 22px;
+      color: #555;
+      margin-top: 12px;
+      max-width: 720px;
+    }
+
+    /* ─── Call to action ─────────────────────────────────────── */
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 28px;
+      margin-top: 8px;
+      border-radius: 50px;
+      border: 2px solid #087274;
+      color: #087274;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background: #087274;
+      color: #fff;
+    }
+
+    /* ─── Footer ─────────────────────────────────────────────── */
+    .case-footer {
+      width: 100%;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7f7f7;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 56px;
+      padding: 0 32px;
+      border-radius: 50px;
+      background: #fe204a;
+      color: #fff !important;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .btn-home:hover {
+      background: #b5012f;
+      transform: scale(1.05);
+    }
+
+    /* ─── Global Nav ─────────────────────────────────────── */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+      box-sizing: border-box;
+    }
+    .nav-logo {
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #0e0c0c;
+      letter-spacing: 1px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-link {
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #0e0c0c;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover { color: #087274; }
+
+    /* ─── Mobile nav ─────────────────────────────────────── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #0e0c0c;
+      border-radius: 2px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.is-open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 640px) {
+      .nav-hamburger { display: flex; }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid #e8e8e8;
+        padding: 16px 40px 24px;
+        z-index: 99;
+      }
+
+      .nav-links.is-open { display: flex; }
+
+      .nav-link {
+        padding: 12px 0;
+        font-size: 14px;
+        width: 100%;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .nav-link:last-child { border-bottom: none; }
+    }
+
+    /* ─── Small screens ─────────────────────────────────── */
+    @media (max-width: 767px) {
+      .case-hero { padding: 48px 24px; min-height: 200px; }
+      .case-hero__title { font-size: 26px; }
+      .section-full { padding: 48px 24px; }
+      .pull-quote { font-size: 19px; line-height: 30px; }
+      .site-nav { padding: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Nav -->
+    <nav class="site-nav">
+      <a href="writing.html" class="nav-logo">← Back</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html#portfolio" class="nav-link">UX Case Studies</a>
+        <a href="writing.html" class="nav-link">UX Writing</a>
+        <a href="personal-work.html" class="nav-link">Explorations</a>
+        <a href="about-me.html" class="nav-link">About Me</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="case-hero">
+      <div class="case-hero__eyebrow">Essay</div>
+      <h1 class="case-hero__title">A Fact Label for AI Agents: Open-Source Checks on What Agents Say About Data</h1>
+    </div>
+
+    <!-- Intro -->
+    <div class="section-full">
+      <h2 class="section-label">What happens when you build media literacy into the product</h2>
+      <p class="section-body">I've written twice about media literacy and AI.</p>
+      <p class="section-body">In <a href="ai-media-literacy-filter.html">A Media Literacy Filter for AI Chatbots</a>, I argued that AI models default to the "Voice of God," and offered a system prompt as a cognitive brake: cite sources, admit uncertainty, present a fair picture.</p>
+      <p class="section-body">In <a href="trust-but-verify.html">Trust but Verify</a>, I went further. Media literacy can't stay a burden on the reader. It has to be an architectural principle, built into the product around three pillars: <strong>Show Sources, Show Uncertainty, Show Humans.</strong></p>
+      <p class="section-body">This is the third piece: what happens when you actually build it.</p>
+    </div>
+
+    <!-- The problem -->
+    <div class="section-full section-full--gray">
+      <h2 class="section-label">The Problem: Agents That Write for Us</h2>
+      <p class="section-body">More and more of what we read is written by AI agents working on their own: the board update, the dashboard, the quarterly summary. Nobody is in the chat to push back. Here's an update an agent might write for a fundraising team:</p>
+      <blockquote class="agent-quote">"Q3 was a historic breakthrough for our campaign. We raised $1.25M, driven by an explosion of grassroots momentum from everyday supporters. Individual giving grew 40% over the quarter, and more than 2,000 new donors joined the movement."</blockquote>
+      <p class="section-body">The total is correct. Almost nothing else is. In the ledger, 90% of that $1.25M came from one corporate gift. Individual giving fell 30.6%. The whole quarter had 9 donors.</p>
+      <p class="section-body">(The example is made up. The pattern isn't.)</p>
+      <p class="section-body">In Trust but Verify I wrote that a calculator guarantees accuracy, while an LLM only guarantees plausibility. This draft is what that gap looks like in practice. The numbers come from a real system, so the story around them borrows their authority. Every sentence is plausible, and a reader has no way to check any of it.</p>
+    </div>
+
+    <!-- factlabel -->
+    <div class="section-full">
+      <h2 class="section-label">factlabel: The Three Pillars, Built</h2>
+      <p class="section-body"><strong>factlabel</strong> is an open-source tool that sits between an AI agent and the people who read its work. It audits the agent's draft against the real data, blocks what doesn't hold up, and marks up the agent's own page so readers can see what was checked. Think of it as a nutrition label for AI-written content.</p>
+      <figure class="essay-figure">
+        <a href="../images/factlabel-annotated-dashboard.png"><img src="../images/factlabel-annotated-dashboard.png" alt="The agent's Q3 dashboard annotated by factlabel. Misleading sentences are highlighted with numbered badges, two wrong tiles are outlined with their source values, and the Trust Facts panel shows grade F with scores for numbers, sourcing, attribution, framing, and completeness." loading="lazy"></a>
+        <figcaption>The agent's own dashboard, audited. Each problem gets a numbered badge, wrong tiles show the value from the source data, and the Trust Facts panel summarizes the whole page.</figcaption>
+      </figure>
+      <p class="section-body" style="margin-top:32px;">Each pillar from Trust but Verify became a feature.</p>
+      <div class="pillars-grid">
+        <div class="pillar-card" style="background:#ebebeb;">
+          <div class="pillar-card__value">01</div>
+          <div class="pillar-card__label">Show Sources</div>
+          <div class="pillar-card__text">Let the calculator do the math.</div>
+        </div>
+        <div class="pillar-card" style="background:#ebebeb;">
+          <div class="pillar-card__value">02</div>
+          <div class="pillar-card__label">Show Uncertainty</div>
+          <div class="pillar-card__text">For the checker, too.</div>
+        </div>
+        <div class="pillar-card" style="background:#ebebeb;">
+          <div class="pillar-card__value">03</div>
+          <div class="pillar-card__label">Show Humans</div>
+          <div class="pillar-card__text">Reasoning logs and a real sign-off.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pillar 1 -->
+    <div class="section-full section-full--gray">
+      <h2 class="section-label">1. Show Sources</h2>
+      <div class="section-sublabel">Let the Calculator Do the Math</div>
+      <p class="section-body">If an LLM only guarantees plausibility, it shouldn't be the one deciding whether a number is right. So in factlabel, <strong>a model never does.</strong> Code recalculates every figure from the source records and does the comparison, reading "over 90%" as literally over 90%. Every quote has to appear word for word in the document it cites.</p>
+      <p class="section-body">Every flag shows its lineage: the source records it came from, and the formula used, in plain words like <code>sum of donations.amount where quarter = Q3</code>. That's the traceable lineage I argued for: back to the raw data, not to the model's summary of it.</p>
+    </div>
+
+    <!-- Pillar 2 -->
+    <div class="section-full">
+      <h2 class="section-label">2. Show Uncertainty</h2>
+      <div class="section-sublabel">For the Checker, Too</div>
+      <p class="section-body">The judgment calls, like "does this sentence credit the right cause?", need a model. factlabel uses one that has to show its uncertainty (more on it below). Every judgment comes with a confidence, and the interface makes the difference visible: red for problems the checks are sure of, amber for ones that need a person, and "unclear" when the evidence could go either way, rather than a guess dressed up as a verdict.</p>
+      <p class="section-body">The summary shows uncertainty in the draft itself, too: whether it states its limits and whether it buries the bad news.</p>
+    </div>
+
+    <!-- Pillar 3 -->
+    <div class="section-full section-full--gray">
+      <h2 class="section-label">3. Show Humans</h2>
+      <div class="section-sublabel">Reasoning Logs and a Real Sign-Off</div>
+      <p class="section-body">Every flag opens a "why this was flagged" log: each step, marked as decided by code or by the model, the exact question the model was asked, its answer and confidence, the evidence used, and the rule that applied. Anyone can follow the logic and disagree with it.</p>
+      <figure class="essay-figure">
+        <a href="../images/factlabel-why-flagged.png"><img src="../images/factlabel-why-flagged.png" alt="The reasoning log for a false-attribution finding. Code breaks the ledger down by category, the model classifies the sentence as causal with 99% confidence and rules the credited cause contradicted, and the evidence shows 90% of Q3 dollars came from corporate donors." loading="lazy"></a>
+        <figcaption>Why "driven by an explosion of grassroots momentum" was flagged: each step marked as code or model, the question asked, the answer and its confidence, and the ledger breakdown behind it.</figcaption>
+      </figure>
+      <p class="section-body" style="margin-top:32px;">And the human stays in charge. Anything the checker isn't sure about goes to a person instead of blocking on its own. When factlabel corrects a number on the page, it shows the old value struck through next to the new one rather than swapping it silently. When an automated fix can't get a draft to pass, the loop stops and hands it to a person.</p>
+    </div>
+
+    <!-- AI checking AI -->
+    <div class="section-full">
+      <h2 class="section-label">Isn't This Just AI Checking AI?</h2>
+      <p class="section-body">In Trust but Verify, I warned that relying blindly on "AI-on-AI" validation compounds error. factlabel uses one model to check another, and optionally a third to fix the text. So it's a fair question.</p>
+      <p class="section-body">The answer is the word <em>blindly</em>. Three things keep factlabel from compounding errors:</p>
+      <ul class="content-list">
+        <li><strong>The numbers never depend on a model.</strong> Code checks them against the source.</li>
+        <li><strong>The checker can't ramble or be talked into agreeing.</strong> It answers fixed questions with fixed options and a confidence, so there's no persuasive essay to be swayed by.</li>
+        <li><strong>Nothing is hidden.</strong> Every judgment is shown to the reader, and every uncertain one goes to a person.</li>
+      </ul>
+      <p class="pull-quote">"Verification you can inspect is the opposite of blind trust."<span class="pull-quote__caption" style="display:block;">On AI checking AI</span></p>
+    </div>
+
+    <!-- Jev -->
+    <div class="section-full section-full--gray">
+      <h2 class="section-label">Why Jev Is Different</h2>
+      <p class="section-body">The checker is <a href="https://docs.typesafe.ai">Jev</a>, a new model from TypeSafe AI, and it's built for exactly this job. Jev isn't a chatbot. It doesn't write text. It answers typed questions about the data you give it:</p>
+      <ul class="content-list">
+        <li><strong>Choice:</strong> pick one option from a list you define.</li>
+        <li><strong>Score:</strong> place something on a scale you describe.</li>
+        <li><strong>Noul:</strong> how likely a yes/no statement is to be true.</li>
+      </ul>
+      <p class="section-body">It answers them all at once, each with a confidence. Every answer is one of the options I defined, and every answer says how sure it is: Show Uncertainty, built into the model itself. It's also fast and cheap enough to run on every draft. A full audit of the example above asks about 35 questions, takes around two seconds, and costs about $0.0003.</p>
+      <p class="section-body">Jev can still be wrong. That's why the design never trusts it with the math, and never hides what it decided.</p>
+    </div>
+
+    <!-- Lessons -->
+    <div class="section-full">
+      <h2 class="section-label">What the First Real Runs Taught Me</h2>
+      <p class="section-body">The first time I ran factlabel against the live model, it caught everything in the example. It also caught me out on three of my own questions:</p>
+      <ul class="content-list content-list--numbered">
+        <li><strong>I'd mixed up spin and accuracy.</strong> My rubric for spin mentioned whether the wording went "beyond what the facts show," so plainly worded but false sentences were rated as sensational. Spin should be about word choice alone.</li>
+        <li><strong>One question wasn't enough for attribution.</strong> On its own, the false-cause check flagged four sentences when only one claimed a cause. Now two separate answers have to agree.</li>
+        <li><strong>Wrong numbers can bias the checker.</strong> When the model could see a dashboard tile's wrong value, it became unsure which metric the tile was even showing. Hiding the value took its confidence from 54% to 100%.</li>
+      </ul>
+      <p class="section-body">One lesson runs straight back to my first essay: <strong>the instructions are the product.</strong> Whether it's a system prompt or an audit question, treat the wording like code and test it against real output.</p>
+      <p class="section-body">After those fixes, the misleading draft is blocked, and an honest version of the same update passes cleanly, three runs out of three. When factlabel sent the findings back to Claude to revise, the second draft passed. It named the corporate gift as the real source of the growth, stated the 30.6% decline plainly, and quoted the board memo word for word.</p>
+      <figure class="essay-figure">
+        <a href="../images/factlabel-rebuilt-dashboard.png"><img src="../images/factlabel-rebuilt-dashboard.png" alt="The same Q3 dashboard after the revise loop. The tiles now show 10% from individuals and 9 donors, the summary names the corporate gift and the 30.6% decline, and the Trust Facts panel shows grade A with 13 of 13 numbers matching the source data." loading="lazy"></a>
+        <figcaption>The same page after the fix: every number traces back to the ledger, and it passes with an A.</figcaption>
+      </figure>
+    </div>
+
+    <!-- Try it -->
+    <div class="section-full section-full--gray">
+      <h2 class="section-label">Try It</h2>
+      <p class="section-body">factlabel is open source under the Apache-2.0 license. It installs with one pip command, and the example runs in four: audit the misleading draft, annotate its dashboard, have Claude fix it, and rebuild the page. You bring your own keys: TypeSafe for Jev, and optionally Anthropic for the fix step.</p>
+      <p class="section-body">It's early. The questions have been tuned on one example, and I'd love help with more: real agent drafts that went wrong, the data behind them, and honest versions to compare against.</p>
+      <a href="https://github.com/generallymatthew/factlabel" class="btn-outline">factlabel on GitHub →</a>
+    </div>
+
+    <!-- Takeaway -->
+    <div class="section-full">
+      <h2 class="section-label">The Takeaway</h2>
+      <p class="section-body">A prompt asks an AI to be media literate. A design principle says our products should be. factlabel is my attempt at the next step: showing the sources, showing the uncertainty, and keeping the humans in charge, on every draft, before anyone reads it.</p>
+      <p class="pull-quote" style="margin-bottom:0;">Trust, but verify. And show your work.</p>
+    </div>
+
+    <div class="case-footer">
+      <a href="../index.html#portfolio" class="btn-home">← Return Home</a>
+    </div>
+
+  </div>
+
+  <script>
+    const hamburger = document.getElementById('nav-hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', function() {
+      const open = navLinks.classList.toggle('is-open');
+      hamburger.classList.toggle('is-open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</body>
+</html>
