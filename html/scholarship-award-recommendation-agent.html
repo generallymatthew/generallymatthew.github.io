@@ -83,7 +83,7 @@
     .section-full--alt {
       width: 100%;
       padding: 64px;
-      background: #f7f7f7;
+      background: #fff;
     }
 
     .section-half {
@@ -206,12 +206,38 @@
       color: #0e0c0c;
     }
 
+    /* ─── Feature set ────────────────────────────────────────── */
+    /* width/height on the tag reserve the space before the video loads */
+    .feature-video {
+      display: block;
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      aspect-ratio: 953 / 905;
+      margin: 0 auto 48px;
+      border-radius: 6px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 48px;
+      margin-bottom: 0;
+    }
+
+    .feature-list li { margin-bottom: 0; }
+
+    @media (max-width: 767px) {
+      .feature-list { grid-template-columns: 1fr; }
+    }
+
     /* ─── Annotated mockup ───────────────────────────────────── */
     .annotated-section {
       width: 100%;
       display: flex;
       align-items: flex-start;
-      background: #f7f7f7;
+      background: #fff;
       padding: 64px;
       gap: 48px;
     }
@@ -244,7 +270,7 @@
       font-weight: 700;
       color: #0e0c0c;
       flex-shrink: 0;
-      background: #f7f7f7;
+      background: #fff;
     }
 
     .ann p {
@@ -683,12 +709,11 @@
       </div>
     </div>
 
-    <div class="section-placeholder" style="background:#e8e8e8;padding:32px;">
-      <video src="../videos/Awarding-ui.mov" style="max-width:100%;max-height:520px;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,0.12);" controls playsinline></video>
-    </div>
-    <div class="section-half">
+    <!-- Feature Set -->
+    <div class="section-full">
       <h2 class="section-label">Feature Set</h2>
-      <ul class="content-list">
+      <video class="feature-video" src="../videos/Awarding-ui.mov" poster="../images/awarding-ui-poster.jpg" width="953" height="905" aria-label="Demo of the award management screen: picking an award cycle, a scholarship, and a recommended applicant" controls playsinline></video>
+      <ul class="content-list feature-list">
         <li><strong>Difficulty-ranked scholarship queue:</strong> surfaces the hardest-to-place scholarships first, so admins tackle what's most at risk of going unawarded.</li>
         <li><strong>Funding-and-need-ranked applicant queue:</strong> surfaces students with the most funding on the table and fewest applications in, so the highest-stakes students get seen first.</li>
         <li><strong>Cross-filtering selection:</strong> clicking a scholarship or a student filters the other side automatically, replacing manual cross-referencing with one click.</li>
