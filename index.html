@@ -4,970 +4,449 @@
   <meta charset="utf-8">
   <title>Portfolio: Matthew Barton</title>
   <meta content="Portfolio Matthew Barton" property="og:title">
+  <meta name="description" content="Matthew Barton, senior UX designer in Durham, NC. AI tools people can check and trust.">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
   <link href="images/webclip.png" rel="apple-touch-icon">
-  <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
-  <script>WebFont.load({ google: { families: ["Great Vibes:400", "Open Sans:400,700", "Bitter:400,700"] } });</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
   <style>
-    /* ─── Focus visibility (a11y) ───────────────────── */
-    a:focus-visible, button:focus-visible, .nav-hamburger:focus-visible {
-      outline: 2px solid #0e0c0c;
-      outline-offset: 2px;
-      border-radius: 2px;
+    /* Design tokens from the Figma file "Portfolio homepage redesign" */
+    :root {
+      --ink: #3d1532;
+      --plum: #662554;
+      --body: #4f4450;
+      --white: #ffffff;
+      --teal: #98e5e6;
+      --teal-pale: #e4f7f7;
+      --plum-pale: #f3eaf1;
+      --grey-pale: #f3f3f5;
+      --hsa-bg: #f4f4f2;
+      --shadow: 0 12px 40px rgba(61, 21, 50, 0.16);
+      --gutter: 96px;
+      --section-y: 112px;
+      --display: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+      --text: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
     }
 
-    /* ─── Reset ─────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    a { text-decoration: none; }
-
-    /* ─── Page shell ─────────────────────────────────────────── */
-    body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: #f7f7f7;
-      font-family: 'Open Sans', sans-serif;
-    }
-
-    .page {
-      display: flex;
-      flex-wrap: wrap;
-      width: 100%;
-      max-width: 1080px;
-    }
-
-    /* ─── Nav ────────────────────────────────────────────────── */
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      width: 100%;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 40px;
-      background: #fff;
-      border-bottom: 1px solid #e8e8e8;
-    }
-
-    .nav-logo {
-      font-family: 'Open Sans', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      color: #087274;
-      letter-spacing: 1px;
-    }
-
-    .nav-logo span {
-      color: #fe204a;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-
-    .nav-link {
-      font-family: 'Open Sans', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #0e0c0c;
-      transition: color 0.2s ease;
-    }
-
-    .nav-link:hover {
-      color: #087274;
-    }
-
-    .nav-link--accent {
-      color: #fe204a;
-    }
-
-    .nav-link--accent:hover {
-      color: #b5012f;
-    }
-
-    /* ─── Hero ───────────────────────────────────────────────── */
-    .hero-logo,
-    .hero-bio {
-      width: 50%;
-      height: 720px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-    }
-
-    .hero-logo img {
-      width: 240px;
-    }
-
-    .hero-logo__name {
-      margin-top: 8px;
-      color: #087274;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .hero-logo__name span {
-      color: #fe204a;
-    }
-
-    .hero-bio {
-      align-items: flex-start;
-      padding: 0 56px;
-    }
-
-    .hero-bio__heading {
-      font-family: 'Great Vibes', cursive;
-      font-size: 72px;
-      color: #fe204a;
-      line-height: 1.2;
-      margin-bottom: 16px;
-    }
-
-    .hero-bio__text {
-      font-size: 18px;
-      line-height: 29px;
-      color: #0e0c0c;
-      margin-bottom: 24px;
-    }
-
-    .hero-bio__email {
-      font-size: 15px;
-      font-weight: 400;
-      color: #555555;
-      text-decoration: none;
-      letter-spacing: 0.5px;
-      margin-top: -8px;
-    }
-
-    .hero-bio__email:hover {
-      text-decoration: underline;
-    }
-
-    /* ─── Buttons ────────────────────────────────────────────── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 56px;
-      padding: 0 24px;
-      border-radius: 50px;
-      font-family: 'Open Sans', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .btn--red {
-      width: 240px;
-      margin-top: 72px;
-      background: #fe204a;
-      color: #fff;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-
-    .btn--red:hover {
-      background: #b5012f;
-      transform: scale(1.1);
-    }
-
-    .btn--purple {
-      width: 180px;
-      margin-top: 24px;
-      background: #662554;
-      color: #fff;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-
-    .btn--pink {
-      width: 180px;
-      margin-top: 24px;
-      background: #fe204a;
-      color: #fff;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-
-    .btn--view-more {
-      width: 240px;
-      height: 80px;
-      font-size: 16px;
-      background: #fe204a;
-      color: #fff;
-    }
-
-    /* ─── Portfolio cards ────────────────────────────────────── */
-    .portfolio-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      text-align: center;
-      width: 50%;
-      min-height: 620px;
-      padding: 48px 40px;
-      background-repeat: no-repeat;
-    }
-
-    @media (max-width: 767px) {
-      .hero-logo,
-      .hero-bio,
-      .portfolio-card {
-        width: 100%;
-      }
-      .hero-logo { height: auto; padding: 48px 32px 32px; }
-      .hero-bio { height: auto; padding: 32px 56px 56px; align-items: center; text-align: center; }
-      .portfolio-card:nth-of-type(odd)  { background-color: #98e5e6 !important; }
-      .portfolio-card:nth-of-type(even) { background-color: #fff !important; }
-      .portfolio-card:nth-of-type(odd) .btn--pink { background: #662554; }
-      .portfolio-card:nth-of-type(even) .btn--purple { background: #fe204a; }
-      .site-footer { flex-direction: column; align-items: center; }
-      .footer-contact { width: 100%; height: auto; padding: 32px 32px 16px; align-items: center; text-align: center; }
-      .footer-contact a, .footer-contact__phone { text-align: center; }
-      .footer-contact__phone { letter-spacing: 0 !important; text-transform: none !important; }
-      .footer-social { justify-content: center !important; padding: 0 0 32px; }
-      .footer-social { width: 100%; height: auto; justify-content: center; padding: 0 32px 32px; }
-    }
-
-    .portfolio-card--teal {
-      background-color: #98e5e6;
-      transition: background-color 0.3s ease;
-      /* background-image: url('images/phone-teal.png');
-      background-position: 46% 50%;
-      background-size: 510px 560px; */
-    }
-
-    .portfolio-card--teal:hover {
-      background-color: rgba(152, 229, 230, 0.5);
-    }
-
-    .portfolio-card--white {
-      background-color: #fff;
-      transition: background-color 0.3s ease;
-      /* background-image: url('images/mac-white.png');
-      background-position: 50% 50%;
-      background-size: 720px; */
-    }
-
-    .portfolio-card--white:hover {
-      background-color: #e8e8e8;
-    }
-
-    .portfolio-card:hover .btn--purple {
-      background: #3d1532;
-      transform: scale(1.1);
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-
-    .portfolio-card--white:hover .btn--pink {
-      background: #b5012f;
-      transform: scale(1.1);
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-
-    .portfolio-card__thumb {
-      width: auto;
-      max-width: 100%;
-      height: 140px;
-      object-fit: contain;
-      object-position: top center;
-      border-radius: 6px;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
-    }
-
-    .portfolio-card__icon {
-      width: 56px;
-      height: 44px;
-      border: 3px solid #000;
-      border-radius: 4px;
-      margin-bottom: 32px;
-      position: relative;
-    }
-
-    .portfolio-card__icon::after {
-      content: '';
-      display: block;
-      width: 12px;
-      height: 10px;
-      border-left: 3px solid #000;
-      border-right: 3px solid #000;
-      border-bottom: 3px solid #000;
-      position: absolute;
-      bottom: -13px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .portfolio-card__title {
-      font-family: 'Open Sans', sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: #000;
-      text-align: center;
-      margin-bottom: 6px;
-      line-height: 1.3;
-    }
-
-    .portfolio-card__brand {
-      display: none;
-      font-family: 'Open Sans', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #0e0c0c;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .portfolio-card__top {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 32px;
-    }
-
-    .portfolio-card__company {
-      font-family: 'Open Sans', sans-serif;
-      font-weight: 300;
-      font-size: 15px;
-      color: #000;
-      text-align: center;
-      margin-top: 12px;
-    }
-
-    .portfolio-card .btn--purple,
-    .portfolio-card .btn--pink {
-      margin-top: 0;
-    }
-
-    .portfolio-card__tag {
-      font-family: 'Open Sans', sans-serif;
-      font-style: italic;
-      font-size: 18px;
-      color: rgba(0, 0, 0, 0.55);
-      margin-top: auto;
-      margin-bottom: auto;
-    }
-
-    .portfolio-card__skills-label {
-      font-family: 'Open Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: #0e0c0c;
-      text-align: center;
-      margin-top: 20px;
-      margin-bottom: 6px;
-    }
-
-    .portfolio-card__skills {
-      font-family: 'Open Sans', sans-serif;
-      font-size: 14px;
-      color: rgba(0, 0, 0, 0.6);
-      line-height: 1.6;
-      text-align: center;
-    }
-
-    /* ─── Wide feature card (solo project) ───────────────────── */
-    .portfolio-card--wide {
-      width: 100%;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 56px;
-      text-align: left;
-      min-height: 520px;
-      padding: 64px;
-    }
-
-    .portfolio-card--wide .portfolio-card__thumb {
-      flex: 0 1 420px;
-      width: auto;
-      max-width: 42%;
-      height: auto;
-      max-height: 340px;
-      margin-bottom: 0;
-      object-position: center;
-    }
-
-    .portfolio-card--wide .portfolio-card__wide-body {
-      flex: 0 1 440px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .portfolio-card--wide .portfolio-card__title {
-      text-align: center;
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .portfolio-card--wide .portfolio-card__company {
-      text-align: center;
-      margin-top: 0;
-      margin-bottom: 28px;
-      font-size: 16px;
-      line-height: 1.5;
-    }
-
-    .portfolio-card--wide .portfolio-card__skills-label,
-    .portfolio-card--wide .portfolio-card__skills {
-      text-align: center;
-    }
-
-    @media (max-width: 767px) {
-      .portfolio-card--wide {
-        flex-direction: column;
-        gap: 28px;
-        padding: 48px 32px;
-        min-height: 0;
-        text-align: center;
-        align-items: center;
-      }
-      .portfolio-card--wide .portfolio-card__thumb { max-width: 100%; flex-basis: auto; }
-      .portfolio-card--wide .portfolio-card__wide-body { align-items: center; flex-basis: auto; }
-      .portfolio-card--wide .portfolio-card__title,
-      .portfolio-card--wide .portfolio-card__company,
-      .portfolio-card--wide .portfolio-card__skills-label,
-      .portfolio-card--wide .portfolio-card__skills { text-align: center; }
-    }
-
-    /* ─── Intro header ──────────────────────────────────────── */
-    /* ─── Tile section headers ───────────────────────────────── */
-    .tile-section-header {
-      width: 100%;
-      height: 140px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-      border-top: 1px solid #e8e8e8;
-      border-bottom: 1px solid #e8e8e8;
-      font-family: 'Open Sans', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #0e0c0c;
-    }
-
-    /* ─── CTA Strip ─────────────────────────────────────────── */
-    .cta-strip {
-      width: 100%;
-      background: #f7f7f7;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 80px 40px 96px;
-      gap: 32px;
-      border-top: 1px solid #e8e8e8;
-    }
-
-    .cta-strip__buttons {
-      display: flex;
-      gap: 20px;
-      align-items: center;
-    }
-
-
-    .btn--teal {
-      width: 180px;
-      background: #fff;
-      color: #087274;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .btn--teal:hover {
-      background: #0cc4c6;
-      color: #fff;
-    }
-
-    .btn--outline {
-      width: 180px;
-      background: #fff;
-      color: #087274;
-      border: 2px solid #0cc4c6;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .btn--outline:hover {
-      background: #0cc4c6;
-      color: #fff;
-    }
-
-    .cta-strip__contact {
-      display: flex;
-      gap: 40px;
-      font-size: 15px;
-      color: #555;
-    }
-
-    .cta-strip__contact a {
-      color: #555;
-      text-decoration: none;
-    }
-
-    .cta-strip__contact a:hover {
-      text-decoration: underline;
-    }
-
-    .intro-header {
-      width: 100%;
-      padding: 100px 56px 50px;
-      background: rgba(152, 229, 230, 0.5);
-      font-family: 'Open Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #087274;
-      text-align: center;
-    }
-
-    /* ─── Intro row ─────────────────────────────────────────── */
-    .intro-row {
-      width: 100%;
-      height: 240px;
-      display: flex;
-      background: rgba(152, 229, 230, 0.5);
-    }
-
-    .intro-box {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 48px 40px;
-    }
-
-    .intro-box {
-      color: inherit;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .intro-box:hover {
-      background: rgba(152, 229, 230, 0.8);
-    }
-
-    .intro-box__title {
-      font-family: 'Open Sans', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: #0e0c0c;
-      margin-bottom: 16px;
-    }
-
-    .intro-box__read-more {
-      display: inline-block;
-      margin-top: 16px;
-      font-family: 'Open Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #087274;
-    }
-
-    .intro-box__body {
-      font-family: 'Open Sans', sans-serif;
-      font-size: 15px;
-      line-height: 26px;
-      color: rgba(14, 12, 12, 0.7);
-    }
-
-    @media (max-width: 767px) {
-      .intro-row { height: auto; flex-direction: column; }
-      .intro-box { border-right: none; border-bottom: 1px solid #e8e8e8; }
-      .intro-box:last-child { border-bottom: none; }
-    }
-
-    /* ─── Portfolio header ───────────────────────────────────── */
-    .portfolio-header {
-      width: 100%;
-      height: 240px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-    }
-
-    .portfolio-header__title {
-      font-family: 'Great Vibes', cursive;
-      font-size: 72px;
-      color: #fe204a;
-    }
-
-    /* ─── View More ──────────────────────────────────────────── */
-    .view-more {
-      width: 100%;
-      height: 360px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f7f7f7;
-    }
-
-    /* ─── Footer ─────────────────────────────────────────────── */
-    .site-footer {
-      width: 100%;
-      display: flex;
-      background: #f7f7f7;
-    }
-
-    .footer-contact {
-      width: 50%;
-      height: 120px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 0 56px;
-    }
-
-    .footer-contact a {
-      font-family: 'Open Sans', sans-serif;
-      font-size: 15px;
-      color: #fe204a;
-      margin-bottom: 6px;
-    }
-
-    .footer-contact__phone {
-      font-family: 'Open Sans', sans-serif;
-      font-size: 15px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: rgba(14, 12, 12, 0.87);
-    }
-
-    .footer-social {
-      width: 50%;
-      height: 120px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 56px;
-      gap: 24px;
-    }
-
-    .social-icon {
-      width: 56px;
-      height: 56px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background-repeat: no-repeat;
-      background-position: 50% 50%;
-      display: block;
-    }
-
-    .social-icon--twitter {
-      background-image: url('images/twitter-icon.png');
-      background-size: 56px;
-    }
-
-    .social-icon--medium {
-      background-color: #292a2c;
-      background-image: url('images/Screenshot-2018-11-28-16.31.58.png');
-      background-size: 36px;
-    }
-
-    .social-icon--linkedin {
-      border: 13px solid #225982;
-      background-color: #fff;
-      background-image: url('images/linkedin-logo.png');
-      background-size: 32px;
-    }
-
-    /* ─── Mobile nav ─────────────────────────────────────── */
-    .nav-hamburger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    .nav-hamburger span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: #0e0c0c;
-      border-radius: 2px;
-      transition: all 0.25s ease;
-    }
-
-    .nav-hamburger.is-open span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-
-    .nav-hamburger.is-open span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .nav-hamburger.is-open span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    @media (max-width: 767px) {
-      .nav-hamburger {
-        display: flex;
-      }
-
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-        position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
-        background: #fff;
-        border-bottom: 1px solid #e8e8e8;
-        padding: 16px 40px 24px;
-        z-index: 99;
-      }
-
-      .nav-links.is-open {
-        display: flex;
-      }
-
-      .nav-link {
-        padding: 12px 0;
-        font-size: 14px;
-        width: 100%;
-        border-bottom: 1px solid #f0f0f0;
-      }
-
-      .nav-link:last-child {
-        border-bottom: none;
-      }
-    }
-
-
-    @media (max-width: 640px) {
-      .nav-hamburger { display: flex; }
-      .site-nav { justify-content: center; }
-      .nav-hamburger { position: absolute; right: 16px; }
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-        position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
-        background: #fff;
-        border-bottom: 1px solid #e8e8e8;
-        padding: 16px 40px 24px;
-        z-index: 99;
-      }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--text); color: var(--body); background: var(--white); -webkit-font-smoothing: antialiased; }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap { width: 100%; max-width: calc(1248px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+    .section { padding: var(--section-y) 0; }
+
+    /* Type styles */
+    .t-display { font-family: var(--display); font-weight: 700; font-size: 88px; line-height: 92px; letter-spacing: -0.03em; color: var(--ink); }
+    .t-h2 { font-family: var(--display); font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.02em; color: var(--ink); }
+    .t-h3 { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 40px; letter-spacing: -0.015em; color: var(--ink); }
+    .t-h4 { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 32px; letter-spacing: -0.01em; color: var(--ink); }
+    .t-metric { font-family: var(--display); font-weight: 700; font-size: 60px; line-height: 62px; letter-spacing: -0.03em; color: var(--plum); }
+    .t-lead { font-size: 20px; line-height: 32px; }
+    .t-body { font-size: 17px; line-height: 28px; }
+    .t-small { font-size: 15px; line-height: 24px; font-weight: 600; }
+    .t-link { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--plum); text-decoration: underline; text-underline-offset: 3px; }
+    .t-link:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; padding: 13px 26px; border: 2px solid var(--plum); border-radius: 999px; font-weight: 700; font-size: 16px; line-height: 22px; white-space: nowrap; transition: background .15s, color .15s; }
+    .btn--primary { background: var(--plum); color: var(--white); }
+    .btn--primary:hover { background: var(--ink); border-color: var(--ink); }
+    .btn--secondary { color: var(--plum); }
+    .btn--secondary:hover { background: var(--plum); color: var(--white); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Hero */
+    .hero { background: var(--teal); overflow: hidden; }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; position: relative; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; line-height: 24px; color: var(--ink); }
+    .brand img { width: 38px; height: 38px; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-weight: 600; font-size: 15px; line-height: 24px; color: var(--ink); }
+    .nav-links a:hover { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
+    .menu-btn { display: none; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; position: relative; }
+    .menu-btn span { position: absolute; right: 0; width: 24px; height: 2px; border-radius: 1px; background: var(--ink); transition: transform .2s, opacity .2s; }
+    .menu-btn span:nth-child(1) { top: 13px; }
+    .menu-btn span:nth-child(2) { top: 21px; }
+    .menu-btn span:nth-child(3) { top: 29px; }
+    .menu-btn.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-btn.is-open span:nth-child(2) { opacity: 0; }
+    .menu-btn.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .hero h1 { margin-top: 52px; max-width: 1130px; }
+    .hero-row { display: grid; grid-template-columns: 432fr 752fr; gap: 64px; margin-top: 52px; align-items: start; }
+    .hero-intro { display: flex; flex-direction: column; gap: 28px; color: var(--ink); }
+    .hero-shot { height: 420px; overflow: hidden; border-radius: 12px 12px 0 0; }
+    .hero-shot img { width: 100%; height: auto; }
+
+    /* Shared image panels: the image sits inside a tinted panel that clips it */
+    .panel { position: relative; overflow: hidden; border-radius: 12px; }
+    .panel img { position: absolute; border-radius: 8px; box-shadow: var(--shadow); height: auto; }
+
+    /* Case studies */
+    .case-head { margin-bottom: 56px; }
+    .feature { display: grid; grid-template-columns: 744fr 440fr; gap: 64px; align-items: center; }
+    .feature .panel { background: var(--teal-pale); aspect-ratio: 744 / 671; }
+    .feature .panel img { width: 88.17%; left: 5.91%; top: 6.56%; }
+    .feature-text { display: flex; flex-direction: column; gap: 24px; }
+    .feature-text .t-body { color: var(--body); }
+    .points { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .points li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 28px; color: var(--ink); }
+    .num { flex: none; width: 26px; height: 26px; border-radius: 13px; background: var(--ink); color: var(--white); font-weight: 600; font-size: 15px; line-height: 26px; text-align: center; margin-top: 1px; }
+    .results { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .result { display: flex; flex-direction: column; gap: 4px; }
+    .result p { color: var(--body); }
+
+    .more { display: flex; flex-direction: column; gap: 72px; margin-top: 56px; }
+    .more-row { display: grid; gap: 32px; }
+    .more-row--wide-left { grid-template-columns: 715fr 501fr; }
+    .more-row--wide-right { grid-template-columns: 501fr 715fr; }
+    .card { display: flex; flex-direction: column; gap: 24px; }
+    .card .panel { height: 440px; }
+    .card-text { display: flex; flex-direction: column; gap: 8px; }
+    .card-text .t-body { max-width: 560px; }
+    .card-text .t-small { color: var(--plum); }
+    .card a.card-link:hover .t-h4 { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
+
+    .panel--cycle { background: var(--plum-pale); }
+    .panel--cycle img { width: 760px; left: 48px; top: 48px; }
+    .panel--student { background: var(--teal-pale); }
+    .panel--student img { width: 310px; left: 50%; transform: translateX(-50%); top: 44px; }
+    .panel--hsa { background: var(--hsa-bg); }
+    .panel--hsa img { width: 540px; left: -20px; top: 18px; border-radius: 0; box-shadow: none; }
+    .panel--dashboard { background: var(--plum-pale); }
+    .panel--dashboard img { width: 800px; left: 48px; top: 48px; }
+
+    /* Thimble */
+    .thimble { background: var(--teal-pale); }
+    .thimble-row { display: grid; grid-template-columns: 448fr 720fr; gap: 80px; align-items: center; }
+    .thimble-text { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+    .thimble-text .t-lead { color: var(--body); }
+    .thimble-img { width: 100%; height: auto; border-radius: 12px; }
+
+    /* Republic Wireless */
+    .republic-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 56px; }
+    .republic-head .t-lead { max-width: 680px; }
+    .projects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .project { display: flex; flex-direction: column; gap: 20px; }
+    .project .panel { background: var(--grey-pale); height: 340px; }
+    .project .panel img { width: 200px; left: 50%; transform: translateX(-50%); top: 40px; }
+    .project-text { display: flex; flex-direction: column; gap: 6px; }
+    .project a:hover .t-h4 { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* UX writing */
+    .writing { background: var(--plum-pale); }
+    .writing .t-h2 { margin-bottom: 48px; }
+    .articles { display: grid; grid-template-columns: 480fr 336fr 336fr; gap: 48px; margin-bottom: 48px; }
+    .article { display: flex; flex-direction: column; gap: 10px; }
+    .article a:hover .t-h3, .article a:hover .t-h4 { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Footer */
+    .footer { background: var(--teal); padding: var(--section-y) 0 64px; color: var(--ink); }
+    .footer .t-h2 { display: inline-block; word-break: break-word; }
+    .footer .t-h2:hover { color: var(--plum); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 40px; list-style: none; }
+    .footer-links a { font-weight: 600; font-size: 15px; line-height: 24px; }
+    .footer-links a:hover { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Tablet: keep the desktop structure, scale type down */
+    @media (max-width: 1200px) {
+      :root { --gutter: 48px; }
+      .t-display { font-size: 68px; line-height: 72px; }
+      .panel--cycle img, .panel--dashboard img { width: 106%; }
+      .project .panel img { width: 68%; }
+    }
+
+    /* Mobile frame (390) */
+    @media (max-width: 900px) {
+      :root { --gutter: 20px; --section-y: 72px; }
+      .t-display { font-size: 42px; line-height: 47px; letter-spacing: -0.03em; }
+      .t-h2 { font-size: 32px; line-height: 37px; }
+      .t-h3 { font-size: 26px; line-height: 31px; }
+      .t-h4 { font-size: 22px; line-height: 27px; }
+      .t-metric { font-size: 44px; line-height: 46px; }
+      .t-lead { font-size: 17px; line-height: 28px; }
+      .t-body { font-size: 16px; line-height: 26px; }
+      .t-small, .t-link { font-size: 15px; line-height: 22px; }
+
+      .nav { height: 64px; }
+      .brand img { width: 32px; height: 32px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); flex-direction: column; gap: 0; background: var(--teal); padding: 8px var(--gutter) 16px; border-bottom: 1px solid rgba(61, 21, 50, 0.15); z-index: 10; }
       .nav-links.is-open { display: flex; }
-      .nav-link { padding: 12px 0; font-size: 14px; width: 100%; border-bottom: 1px solid #f0f0f0; }
-      .nav-link:last-child { border-bottom: none; }
+      .nav-links a { display: block; padding: 12px 0; }
+
+      .hero h1 { margin-top: 32px; }
+      .hero-row { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
+      .hero-shot { height: auto; aspect-ratio: 350 / 250; }
+
+      .case-head { margin-bottom: 32px; }
+      .feature { grid-template-columns: 1fr; gap: 28px; }
+      .feature .panel { aspect-ratio: 350 / 330; }
+      .feature .panel img { width: 194.3%; left: -49.1%; top: -78.8%; }
+      .feature-text { gap: 20px; }
+      .points { gap: 12px; }
+      .points li { font-size: 16px; line-height: 26px; }
+      .num { line-height: 26px; margin-top: 0; }
+
+      .more { gap: 48px; margin-top: 32px; }
+      .more-row--wide-left, .more-row--wide-right { grid-template-columns: 1fr; gap: 48px; }
+      .card { gap: 16px; }
+      .card .panel { height: 260px; }
+      .panel--cycle img { width: 420px; left: 24px; top: 24px; }
+      .panel--student img { width: 220px; top: 24px; }
+      .panel--hsa img { width: 364px; left: -10px; top: -6px; }
+      .panel--dashboard img { width: 460px; left: 24px; top: 24px; }
+
+      .thimble-row { grid-template-columns: 1fr; gap: 32px; }
+
+      .republic-head { margin-bottom: 32px; }
+      .projects { grid-template-columns: 1fr 1fr; gap: 36px 16px; }
+      .project { gap: 14px; }
+      .project .panel { height: 220px; }
+      .project .panel img { width: 123px; top: 22px; }
+
+      .writing .t-h2 { margin-bottom: 28px; }
+      .articles { grid-template-columns: 1fr; gap: 32px; margin-bottom: 28px; }
+
+      .footer { padding-bottom: 48px; }
+      .footer .t-h2 { font-size: 22px; line-height: 27px; }
+      .footer-links { margin-top: 28px; gap: 14px 20px; }
     }
   </style>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      document.querySelectorAll('a[href="#portfolio"]').forEach(function(el) {
-        el.addEventListener('click', function (e) {
-          e.preventDefault();
-          document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
-        });
-      });
-    });
-  </script>
 </head>
 <body>
-  <div class="page">
 
-    <!-- Nav -->
-    <nav class="site-nav">
-      <a href="index.html" class="nav-logo">Matthew Barton</a>
-      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-      <div class="nav-links" id="nav-links">
-        <a href="#portfolio" class="nav-link" id="nav-case-studies">UX Case Studies</a>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="index.html">
+          <img src="images/home/logo.png" alt="" width="38" height="38">
+          Matthew Barton
+        </a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#case-studies">UX Case Studies</a></li>
+          <li><a href="html/writing.html">UX Writing</a></li>
+          <li><a href="html/personal-work.html">Explorations</a></li>
+          <li><a href="html/about-me.html">About Me</a></li>
+        </ul>
+      </nav>
 
-        <a href="html/writing.html" class="nav-link" id="nav-writing">UX Writing</a>
-        <a href="html/personal-work.html" class="nav-link">Explorations</a>
-        <a href="html/about-me.html" class="nav-link">About Me</a>
-      </div>
-    </nav>
+      <h1 class="t-display">I design AI tools people can check and trust.</h1>
 
-    <!-- Hero -->
-    <div class="hero-logo">
-      <img src="images/logo.png" alt="Matthew Barton logo">
-      <div class="hero-logo__name"><span>UX Designer + Strategist</span></div>
-      <a href="mailto:matthew.barton@gmail.com" class="hero-bio__email" style="margin-top:12px;">matthew.barton@gmail.com</a>
-      <a href="#portfolio" class="btn btn--red" style="margin-top:24px;">View UX Case Studies</a>
-    </div>
-
-    <div class="hero-bio">
-      <h1 class="hero-bio__heading">Welcome!</h1>
-      <p class="hero-bio__text">
-        My name is Matthew Barton and I am a UX Designer and Strategist living &amp; working in Durham, NC.
-      </p>
-      <p class="hero-bio__text">
-        I help teams make better product decisions through research, strategy, and design, with a current focus on AI-driven experiences. This is a small sample of my work. <strong>I appreciate you stopping by.</strong>
-      </p>
-    </div>
-
-    <!-- Portfolio header -->
-    <div id="portfolio" class="portfolio-header">
-      <div class="portfolio-header__title">Case Studies</div>
-    </div>
-
-    <!-- Portfolio Cards -->
-    <div style="display:contents">
-
-      <div class="tile-section-header">Blackbaud Work</div>
-
-      <!-- New placeholder cards -->
-      <a href="html/blackbaud-ai-student-assistant.html" class="portfolio-card portfolio-card--teal">
-        <div class="portfolio-card__top"><img class="portfolio-card__thumb" src="images/Child-friendly-chat-1.png" alt=""><div class="portfolio-card__title">Blackbaud AI<br>Student Assistant</div>
-        <div class="portfolio-card__brand">Blackbaud</div>
-        <div class="portfolio-card__company">When no is the right answer and<br>it was a win for the product</div></div>
-        <span class="btn btn--purple" style="margin-bottom:24px;">View Case Study</span>
-        <div class="portfolio-card__skills-label">Skills &amp; Expertise</div>
-        <div class="portfolio-card__skills">User research / Product viability /<br>Go or not to go decisions</div>
-      </a>
-      <a href="html/blackbaud-award-cycle-manager.html" class="portfolio-card portfolio-card--white">
-        <div class="portfolio-card__top"><img class="portfolio-card__thumb" src="images/award_cycle_ manager.png" alt=""><div class="portfolio-card__title">Blackbaud Award<br>Cycle Manager</div>
-        <div class="portfolio-card__brand">Blackbaud</div>
-        <div class="portfolio-card__company">Using technologies strength to help<br>users reduce complexity</div></div>
-        <span class="btn btn--pink" style="margin-bottom:24px;">View Case Study</span>
-        <div class="portfolio-card__skills-label">Skills &amp; Expertise</div>
-        <div class="portfolio-card__skills">AI product strategy / Stakeholder relationships /<br>Elegant problem solving</div>
-      </a>
-      <a href="html/blackbaud-ai-agents-for-good-dashboard.html" class="portfolio-card portfolio-card--white">
-        <div class="portfolio-card__top"><img class="portfolio-card__thumb" src="images/Agentic dashboard-report-card.png" alt=""><div class="portfolio-card__title">Blackbaud AI Agents<br>for Good Dashboard</div>
-        <div class="portfolio-card__brand">Blackbaud</div>
-        <div class="portfolio-card__company">New solutions are needed<br>for new technologies</div></div>
-        <span class="btn btn--pink" style="margin-bottom:24px;">View Case Study</span>
-        <div class="portfolio-card__skills-label">Skills &amp; Expertise</div>
-        <div class="portfolio-card__skills">Creative design solutions / Systems thinking /<br>AI product strategy</div>
-      </a>
-      <a href="html/scholarship-award-recommendation-agent.html" class="portfolio-card portfolio-card--teal">
-        <div class="portfolio-card__top"><img class="portfolio-card__thumb" src="images/Auto-awarding-recommendation.png" alt=""><div class="portfolio-card__title">Scholarship Award<br>Recommendation Agent</div>
-        <div class="portfolio-card__brand">Blackbaud</div>
-        <div class="portfolio-card__company">Using AI to solve the app's<br>hardest UX problem</div></div>
-        <span class="btn btn--purple" style="margin-bottom:24px;">View Case Study</span>
-        <div class="portfolio-card__skills-label">Skills &amp; Expertise</div>
-        <div class="portfolio-card__skills">Customer understanding / Consensus building /<br>Leveraging AI potential</div>
-      </a>
-
-      <!-- Fidelity Work: hidden until the case study copy is finished (real research, not placeholders)
-      <div class="tile-section-header">Fidelity Work</div>
-
-      <a href="html/hsa-investing-workflow.html" class="portfolio-card portfolio-card--teal portfolio-card--wide">
-        <img class="portfolio-card__thumb" src="images/hsa-sweep-thumb.svg" alt="">
-        <div class="portfolio-card__wide-body">
-          <div class="portfolio-card__title">HSA Investing</div>
-          <div class="portfolio-card__company">Getting HSA holders off the phone and investing their surplus on their own.</div>
-          <span class="btn btn--purple" style="margin-bottom:24px;">View Case Study</span>
-          <div class="portfolio-card__skills-label">Skills &amp; Expertise</div>
-          <div class="portfolio-card__skills">User research / Flow design /<br>Design systems</div>
+      <div class="hero-row">
+        <div class="hero-intro">
+          <p class="t-lead">I'm Matthew Barton, a senior UX designer in Durham, NC. I spent five years at Blackbaud, then built Thimble, an AI app.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#case-studies">Case studies</a>
+            <a class="btn btn--secondary" href="Matthew-Barton-resume-2026.pdf">Resume</a>
+          </div>
         </div>
-      </a>
-      -->
-
-      <div class="tile-section-header">Republic Wireless Work</div>
-
-      <!-- Existing case studies -->
-      <a href="html/relay-app.html" class="portfolio-card portfolio-card--teal">
-        <div class="portfolio-card__top"><img class="portfolio-card__thumb" src="images/relay-workflow-1.png" alt=""><div class="portfolio-card__title">Relay App</div>
-        <div class="portfolio-card__brand">Republic Wireless</div>
-        <div class="portfolio-card__company">Solving information architecture challenges<br>through field research</div></div>
-        <span class="btn btn--purple" style="margin-bottom:24px;">View Case Study</span>
-        <div class="portfolio-card__skills-label">Skills &amp; Expertise</div>
-        <div class="portfolio-card__skills">Information architecture / Field research /<br>Interaction design</div>
-      </a>
-      <a href="html/activation-1.html" class="portfolio-card portfolio-card--white">
-        <div class="portfolio-card__top"><img class="portfolio-card__thumb" src="images/startactivation.png" alt=""><div class="portfolio-card__title">Device Activation</div>
-        <div class="portfolio-card__brand">Republic Wireless Work</div>
-        <div class="portfolio-card__company">Designing a self-service experience<br>simple enough for anyone</div></div>
-        <span class="btn btn--pink" style="margin-bottom:24px;">View Case Study</span>
-        <div class="portfolio-card__skills-label">Skills &amp; Expertise</div>
-        <div class="portfolio-card__skills">Usability testing / Interaction design /<br>Support reduction</div>
-      </a>
-      <a href="html/activations.html" class="portfolio-card portfolio-card--white">
-        <div class="portfolio-card__top"><img class="portfolio-card__thumb" src="images/phone-page.svg" alt=""><div class="portfolio-card__title">Purchase Phone + Plan</div>
-        <div class="portfolio-card__brand">Republic Wireless</div>
-        <div class="portfolio-card__company">Guiding users through complex<br>decisions with clarity and confidence</div></div>
-        <span class="btn btn--pink" style="margin-bottom:24px;">View Case Study</span>
-        <div class="portfolio-card__skills-label">Skills &amp; Expertise</div>
-        <div class="portfolio-card__skills">E-commerce UX / User education /<br>Flow design</div>
-      </a>
-      <a href="html/anywhere.html" class="portfolio-card portfolio-card--teal">
-        <div class="portfolio-card__top"><img class="portfolio-card__thumb" src="images/anywhere-mobile-conversation.png" alt=""><div class="portfolio-card__title">Anywhere Messaging</div>
-        <div class="portfolio-card__brand">Republic Wireless</div>
-        <div class="portfolio-card__company">Untethering users from their devices<br>to stay connected anywhere</div></div>
-        <span class="btn btn--purple" style="margin-bottom:24px;">View Case Study</span>
-        <div class="portfolio-card__skills-label">Skills &amp; Expertise</div>
-        <div class="portfolio-card__skills">Product design / Cross-platform UX /<br>Concept development</div>
-      </a>
-
-    </div>
-
-
-    <!-- CTA strip -->
-    <div class="cta-strip">
-      <div class="cta-strip__buttons">
-        <a href="html/portfolio.html" class="btn btn--teal">Other Work</a>
+        <div class="hero-shot">
+          <img src="images/home/hero.png" width="952" height="904" alt="Award Management screen showing the awarding cycle budget, scholarships left, and the list of available scholarships">
+        </div>
       </div>
     </div>
+  </header>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="footer-contact">
-        <a href="mailto:matthew.barton@gmail.com">matthew.barton@gmail.com</a>
-        <a href="Matthew-Barton-resume-2026.pdf" target="_blank">Resume</a>
-        <div class="footer-contact__phone">(919) 906-7085</div>
-      </div>
-      <div class="footer-social">
-        <a href="https://twitter.com/ux_etiquette" target="_blank" class="social-icon social-icon--twitter" aria-label="Twitter"></a>
-        <a href="https://medium.com/@octobermigrate" target="_blank" class="social-icon social-icon--medium" aria-label="Medium"></a>
-        <a href="http://www.linkedin.com/in/matthew-waite-barton" target="_blank" class="social-icon social-icon--linkedin" aria-label="LinkedIn"></a>
-      </div>
-    </footer>
+  <main>
+    <section class="section" id="case-studies">
+      <div class="wrap">
+        <h2 class="t-h2 case-head">Case studies</h2>
 
-  </div>
+        <article class="feature">
+          <a class="panel" href="html/scholarship-award-recommendation-agent.html" aria-label="Scholarship Award Recommendation Agent case study">
+            <img src="images/home/agent.png" width="1700" height="1510" alt="The recommendation agent's award review screen, with numbered callouts on the recommendation, the student comparison table, and the accept button">
+          </a>
+          <div class="feature-text">
+            <h3 class="t-h3">Scholarship Award Recommendation Agent</h3>
+            <p class="t-body">College administrators were leaving over a slow, fragmented awarding process. I designed an AI agent that recommends a recipient and leaves the decision to them.</p>
+            <ol class="points">
+              <li><span class="num" aria-hidden="true">1</span>Shows the reasoning behind its pick</li>
+              <li><span class="num" aria-hidden="true">2</span>Uses data straight from the database</li>
+              <li><span class="num" aria-hidden="true">3</span>Presents the closest alternative</li>
+              <li><span class="num" aria-hidden="true">4</span>Asks before taking action</li>
+            </ol>
+            <div class="results">
+              <div class="result">
+                <span class="t-metric">90%</span>
+                <p class="t-small">of recommendations accepted by administrators</p>
+              </div>
+              <div class="result">
+                <span class="t-metric">15%</span>
+                <p class="t-small">less churn six months after launch</p>
+              </div>
+            </div>
+            <a class="t-link" href="html/scholarship-award-recommendation-agent.html">Read the case study</a>
+          </div>
+        </article>
+
+        <div class="more">
+          <div class="more-row more-row--wide-left">
+            <article>
+              <a class="card-link card" href="html/blackbaud-award-cycle-manager.html">
+                <div class="panel panel--cycle">
+                  <img src="images/home/cycle.png" width="1316" height="908" alt="Award cycle manager showing the application stage and a progress summary">
+                </div>
+                <div class="card-text">
+                  <h3 class="t-h4">Award Cycle Manager</h3>
+                  <p class="t-body">Turned a dashboard with 35 links into a guided six-stage workflow. Churn dropped 17% over the next fiscal year.</p>
+                  <p class="t-small">Blackbaud</p>
+                </div>
+              </a>
+            </article>
+            <article>
+              <a class="card-link card" href="html/blackbaud-ai-student-assistant.html">
+                <div class="panel panel--student">
+                  <img src="images/home/student.png" width="712" height="1038" alt="Student Study Assistant chat window">
+                </div>
+                <div class="card-text">
+                  <h3 class="t-h4">AI Student Assistant</h3>
+                  <p class="t-body">Tested an AI tutor in 20 classrooms and found it was not helping students. Stopping early saved six months of work.</p>
+                  <p class="t-small">Blackbaud</p>
+                </div>
+              </a>
+            </article>
+          </div>
+
+          <div class="more-row more-row--wide-right">
+            <article>
+              <a class="card-link card" href="html/hsa-investing-workflow.html">
+                <div class="panel panel--hsa">
+                  <img src="images/home/hsa.png" width="1440" height="1080" alt="HSA balance card splitting cash and invested funds">
+                </div>
+                <div class="card-text">
+                  <h3 class="t-h4">HSA Investing</h3>
+                  <p class="t-body">A self-service way to invest HSA savings, replacing a process that only worked by phone.</p>
+                  <p class="t-small">Fidelity</p>
+                </div>
+              </a>
+            </article>
+            <article>
+              <a class="card-link card" href="html/blackbaud-ai-agents-for-good-dashboard.html">
+                <div class="panel panel--dashboard">
+                  <img src="images/home/dashboard.png" width="2558" height="1422" alt="Development Agent report card in Raiser's Edge NXT">
+                </div>
+                <div class="card-text">
+                  <h3 class="t-h4">AI Agents for Good Dashboard</h3>
+                  <p class="t-body">Replaced raw fundraising metrics with a weekly report that nonprofits can share with their boards.</p>
+                  <p class="t-small">Blackbaud</p>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section thimble">
+      <div class="wrap thimble-row">
+        <div class="thimble-text">
+          <h2 class="t-h2">Thimble, an app I built from scratch</h2>
+          <p class="t-lead">Thimble helps managers prepare for hard conversations at work. They talk the situation through with an AI facilitator and leave with a plan. I designed the product, built the app and launched it.</p>
+          <a class="btn btn--secondary" href="https://withthimble.com">Visit Thimble</a>
+        </div>
+        <img class="thimble-img" src="images/home/thimble.png" width="2400" height="1560" alt="Thimble home page: Get a second opinion before the hard conversation">
+      </div>
+    </section>
+
+    <section class="section republic">
+      <div class="wrap">
+        <div class="republic-head">
+          <h2 class="t-h2">Earlier work at Republic Wireless</h2>
+          <p class="t-lead">I led the UX team for six years, designing apps and services used by hundreds of thousands of people.</p>
+        </div>
+        <div class="projects">
+          <a class="project" href="html/relay-app.html">
+            <div class="panel"><img src="images/home/relay.png" width="360" height="640" alt="Relay app device management screen"></div>
+            <div class="project-text">
+              <h3 class="t-h4">Relay App</h3>
+              <p class="t-body">Support contact rate came in at 12%, against a 17% target.</p>
+            </div>
+          </a>
+          <a class="project" href="html/activation-1.html">
+            <div class="panel"><img src="images/home/activation.png" width="360" height="640" alt="Phone activation start screen"></div>
+            <div class="project-text">
+              <h3 class="t-h4">Device Activation</h3>
+              <p class="t-body">Open support tickets came in at 3.5%, against a projected 5%.</p>
+            </div>
+          </a>
+          <a class="project" href="html/activations.html">
+            <div class="panel"><img src="images/home/purchase.png" width="960" height="1280" alt="Select a plan screen showing a 1GB plan"></div>
+            <div class="project-text">
+              <h3 class="t-h4">Purchase Phone + Plan</h3>
+              <p class="t-body">Choosing a phone and a plan, one decision at a time.</p>
+            </div>
+          </a>
+          <a class="project" href="html/anywhere.html">
+            <div class="panel"><img src="images/home/anywhere.png" width="360" height="640" alt="Anywhere Messaging conversation on mobile"></div>
+            <div class="project-text">
+              <h3 class="t-h4">Anywhere Messaging</h3>
+              <p class="t-body">Calls and texts from any screen, not only your phone.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section writing">
+      <div class="wrap">
+        <h2 class="t-h2">UX writing</h2>
+        <div class="articles">
+          <article class="article">
+            <a href="html/fact-label-for-ai-agents.html"><h3 class="t-h3">A Fact Label for AI Agents</h3></a>
+            <p class="t-lead">An open-source tool that checks what AI agents say about data and shows readers the sources.</p>
+          </article>
+          <article class="article">
+            <a href="html/the-infinite-yes-man.html"><h3 class="t-h4">Sycophantic AI</h3></a>
+            <p class="t-body">Why assistants should push back instead of agreeing.</p>
+          </article>
+          <article class="article">
+            <a href="html/trust-but-verify.html"><h3 class="t-h4">Trust but Verify</h3></a>
+            <p class="t-body">Designing sources, uncertainty and human oversight into agentic AI.</p>
+          </article>
+        </div>
+        <a class="t-link" href="html/writing.html">All articles</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <a class="t-h2" href="mailto:matthew.barton@gmail.com">matthew.barton@gmail.com</a>
+      <ul class="footer-links">
+        <li><a href="tel:+19199067085">(919) 906-7085</a></li>
+        <li><a href="Matthew-Barton-resume-2026.pdf">Resume</a></li>
+        <li><a href="http://www.linkedin.com/in/matthew-waite-barton">LinkedIn</a></li>
+        <li><a href="https://medium.com/@octobermigrate">Medium</a></li>
+        <li><a href="https://twitter.com/ux_etiquette">Twitter</a></li>
+        <li><a href="html/personal-work.html">Other Work</a></li>
+      </ul>
+    </div>
+  </footer>
 
   <script>
     (function () {
-      var btn = document.getElementById('nav-hamburger');
+      var btn = document.getElementById('menu-btn');
       var links = document.getElementById('nav-links');
-      if (btn && links) {
-        btn.addEventListener('click', function () {
-          btn.classList.toggle('is-open');
-          links.classList.toggle('is-open');
-        });
-        // Close on link click
-        links.querySelectorAll('a').forEach(function (a) {
-          a.addEventListener('click', function () {
-            btn.classList.remove('is-open');
-            links.classList.remove('is-open');
-          });
-        });
+      if (!btn || !links) return;
+      function setOpen(open) {
+        btn.classList.toggle('is-open', open);
+        links.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       }
+      btn.addEventListener('click', function () { setOpen(!links.classList.contains('is-open')); });
+      links.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+      });
     })();
   </script>
 </body>
