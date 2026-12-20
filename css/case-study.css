@@ -314,3 +314,78 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .section-body + .section-label,
 .content-list + .section-label,
 .metrics-grid + .section-label { margin-top: 64px; }
+
+/* ─── Essay components ─── */
+.pull-quote {
+  width: 100%;
+  max-width: none;
+  margin: var(--block-y) 0;
+  padding: 48px 56px;
+  background: var(--plum-pale);
+  border-radius: 12px;
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.pull-quote__text {
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+  color: var(--ink) !important;
+  max-width: 880px;
+}
+.pull-quote__attribution,
+.pull-quote__caption {
+  font-family: var(--text);
+  font-style: normal;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--plum);
+  margin-top: 16px;
+}
+
+.pillar-card,
+.acts-card {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  padding: 20px 0 0;
+}
+.pillar-card__value,
+.acts-card__letter {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 62px;
+  letter-spacing: -0.03em;
+  color: var(--plum);
+  margin-bottom: 4px;
+}
+.pillar-card__label,
+.acts-card__label { font-family: var(--text); font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink); letter-spacing: 0; text-transform: none; }
+.pillar-card__text { font-family: var(--text); font-size: 15px; line-height: 24px; color: var(--body); }
+.section-full--gray .pillar-card,
+.section-full--gray .acts-card { background: none; }
+
+.step-card { border-bottom-color: var(--rule); }
+.step-card__title { font-family: var(--display); font-size: 22px; line-height: 28px; color: var(--ink); }
+.step-card__row { font-size: 16px; line-height: 26px; color: var(--body); }
+.step-card__row strong { color: var(--ink); }
+
+.essay-figure img { border-radius: 12px; box-shadow: var(--shadow); }
+
+@media (max-width: 900px) {
+  .pull-quote { padding: 28px 24px; font-size: 22px; line-height: 29px; }
+  .pull-quote__text { font-size: 22px; line-height: 29px; }
+  .pillar-card__value, .acts-card__letter { font-size: 44px; line-height: 46px; }
+}

@@ -322,29 +322,36 @@
     }
 
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link href="../css/case-study.css" rel="stylesheet">
 </head>
 <body>
+  <header class="cs-header">
+    <div class="cs-wrap">
+      <nav class="cs-nav" aria-label="Main">
+        <a class="cs-brand" href="../index.html">
+          <img src="../images/home/logo.png" alt="" width="38" height="38">
+          Matthew Barton
+        </a>
+        <button class="cs-menu-btn" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="cs-nav-links" id="nav-links">
+          <li><a href="../index.html#case-studies">UX Case Studies</a></li>
+          <li><a href="writing.html">UX Writing</a></li>
+          <li><a href="personal-work.html">Explorations</a></li>
+          <li><a href="about-me.html">About Me</a></li>
+        </ul>
+      </nav>
+      <div class="case-hero">
+        <div class="case-hero__eyebrow">Essay</div>
+        <h1 class="case-hero__title">Trust but Verify: Designing Sources, Uncertainty, and Human Oversight into Agentic AI</h1>
+      </div>
+    </div>
+  </header>
   <div class="page">
 
-    <!-- Nav -->
-    <nav class="site-nav">
-      <a href="writing.html" class="nav-logo">← Back</a>
-      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-      <div class="nav-links" id="nav-links">
-        <a href="../index.html#portfolio" class="nav-link">UX Case Studies</a>
-        
-        <a href="writing.html" class="nav-link">UX Writing</a>
-        <a href="personal-work.html" class="nav-link">Explorations</a>
-        <a href="about-me.html" class="nav-link">About Me</a>
-      </div>
-    </nav>
 
-
-    <!-- Hero -->
-    <div class="case-hero">
-      <div class="case-hero__eyebrow">Essay</div>
-      <h1 class="case-hero__title">Trust but Verify: Designing Sources, Uncertainty, and Human Oversight into Agentic AI</h1>
-    </div>
 
     <!-- Intro -->
     <div class="section-full">
@@ -419,8 +426,8 @@
       <p class="section-body">By exposing sources, making algorithmic uncertainty visible, and designing clear checkpoints for human accountability, we can move away from manipulative, opaque design patterns. It is our responsibility as UX practitioners to build products that don't just deliver fast answers, but actively empower our users to navigate the world with a critical, media-literate eye.</p>
     </div>
 
-    <div class="case-footer">
-      <a href="../index.html#portfolio" class="btn-home">← Return Home</a>
+    <div class="cs-return">
+      <a href="../index.html" class="cs-btn">← Return Home</a>
     </div>
 
   </div>
@@ -433,5 +440,18 @@
       navLinks.classList.toggle('is-open');
     });
   </script>
+  <footer class="cs-footer">
+    <div class="cs-wrap">
+      <a class="cs-footer-mail" href="mailto:matthew.barton@gmail.com">matthew.barton@gmail.com</a>
+      <ul class="cs-footer-links">
+        <li><a href="tel:+19199067085">(919) 906-7085</a></li>
+        <li><a href="../Matthew-Barton-resume-2026.pdf">Resume</a></li>
+        <li><a href="http://www.linkedin.com/in/matthew-waite-barton">LinkedIn</a></li>
+        <li><a href="https://medium.com/@octobermigrate">Medium</a></li>
+        <li><a href="https://twitter.com/ux_etiquette">Twitter</a></li>
+        <li><a href="personal-work.html">Other Work</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
