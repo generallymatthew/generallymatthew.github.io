@@ -1,6 +1,6 @@
 # Portfolio Site Research
 
-This folder holds the UX research and strategy documents for matthewbartonux.com.
+This folder holds the UX research and strategy documents for the portfolio site (https://generallymatthew.github.io/).
 
 ## Files
 
