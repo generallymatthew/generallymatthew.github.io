@@ -114,26 +114,36 @@
       .screen-frame__wrap { --wf-scale: 0.34; }
     }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link href="../css/case-study.css" rel="stylesheet">
 </head>
 <body>
+  <header class="cs-header">
+    <div class="cs-wrap">
+      <nav class="cs-nav" aria-label="Main">
+        <a class="cs-brand" href="../index.html">
+          <img src="../images/home/logo.png" alt="" width="38" height="38">
+          Matthew Barton
+        </a>
+        <button class="cs-menu-btn" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="cs-nav-links" id="nav-links">
+          <li><a href="../index.html#case-studies">UX Case Studies</a></li>
+          <li><a href="writing.html">UX Writing</a></li>
+          <li><a href="personal-work.html">Explorations</a></li>
+          <li><a href="about-me.html">About Me</a></li>
+        </ul>
+      </nav>
+      <div class="case-hero">
+        <div class="case-hero__eyebrow">Fidelity</div>
+        <h1 class="case-hero__title">HSA Investing</h1>
+        <p class="case-hero__sub">A self-service investing flow, built to get more HSA holders off the phone and investing their surplus on their own.</p>
+      </div>
+    </div>
+  </header>
   <div class="page">
 
-    <nav class="site-nav">
-      <a href="../index.html#portfolio" class="nav-logo">← Back</a>
-      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-      <div class="nav-links" id="nav-links">
-        <a href="../index.html#portfolio" class="nav-link">UX Case Studies</a>
-        <a href="writing.html" class="nav-link">UX Writing</a>
-        <a href="personal-work.html" class="nav-link">Explorations</a>
-        <a href="about-me.html" class="nav-link">About Me</a>
-      </div>
-    </nav>
-
-    <div class="case-hero">
-      <div class="case-hero__eyebrow">Fidelity</div>
-      <h1 class="case-hero__title">HSA Investing</h1>
-      <p class="case-hero__sub">A self-service investing flow, built to get more HSA holders off the phone and investing their surplus on their own.</p>
-    </div>
 
     <div class="section-full">
       <h2 class="section-label">Overview</h2>
@@ -681,8 +691,8 @@
       <p class="section-body">The flow got to hand-off: validated through research, designed end to end, ready for engineering. No dev team was ever staffed before the engagement ended, so we don't know whether Fidelity built it.</p>
     </div>
 
-    <div class="case-footer">
-      <a href="../index.html#portfolio" class="btn-home">← Return Home</a>
+    <div class="cs-return">
+      <a href="../index.html#case-studies" class="cs-btn">← Return Home</a>
     </div>
 
   </div>
@@ -737,5 +747,18 @@
       window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(sizeFrames, 150); });
     })();
   </script>
+  <footer class="cs-footer">
+    <div class="cs-wrap">
+      <a class="cs-footer-mail" href="mailto:matthew.barton@gmail.com">matthew.barton@gmail.com</a>
+      <ul class="cs-footer-links">
+        <li><a href="tel:+19199067085">(919) 906-7085</a></li>
+        <li><a href="../Matthew-Barton-resume-2026.pdf">Resume</a></li>
+        <li><a href="http://www.linkedin.com/in/matthew-waite-barton">LinkedIn</a></li>
+        <li><a href="https://medium.com/@octobermigrate">Medium</a></li>
+        <li><a href="https://twitter.com/ux_etiquette">Twitter</a></li>
+        <li><a href="personal-work.html">Other Work</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

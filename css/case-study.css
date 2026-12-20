@@ -1,0 +1,316 @@
+/*
+  Case study layout, matched to the homepage design ("Portfolio homepage redesign" Figma file).
+  Loaded after each page's own <style> block, so these rules win where both set a property.
+  Page-specific components (wireframes, mockups, feedback bubbles) keep their own styles.
+*/
+:root {
+  --ink: #3d1532;
+  --plum: #662554;
+  --body: #4f4450;
+  --white: #ffffff;
+  --teal: #98e5e6;
+  --teal-pale: #e4f7f7;
+  --plum-pale: #f3eaf1;
+  --grey-pale: #f3f3f5;
+  --rule: rgba(61, 21, 50, 0.14);
+  --shadow: 0 12px 40px rgba(61, 21, 50, 0.16);
+  --gutter: 96px;
+  --col-gap: 48px;
+  --block-y: 48px;
+  --display: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  display: block;
+  background: var(--white);
+  color: var(--body);
+  font-family: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+/* ─── Header: same teal band and nav as the homepage ─── */
+.cs-header { background: var(--teal); width: 100%; }
+.cs-wrap { width: 100%; max-width: calc(1248px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.cs-nav { height: 76px; display: flex; align-items: center; justify-content: space-between; position: relative; }
+.cs-brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; line-height: 24px; color: var(--ink); }
+.cs-brand img { width: 38px; height: 38px; display: block; }
+.cs-nav-links { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; }
+.cs-nav-links a { font-weight: 600; font-size: 15px; line-height: 24px; color: var(--ink); }
+.cs-nav-links a:hover { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
+.cs-menu-btn { display: none; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; position: relative; }
+.cs-menu-btn span { position: absolute; right: 0; width: 24px; height: 2px; border-radius: 1px; background: var(--ink); transition: transform .2s, opacity .2s; }
+.cs-menu-btn span:nth-child(1) { top: 13px; }
+.cs-menu-btn span:nth-child(2) { top: 21px; }
+.cs-menu-btn span:nth-child(3) { top: 29px; }
+.cs-menu-btn.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.cs-menu-btn.is-open span:nth-child(2) { opacity: 0; }
+.cs-menu-btn.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.cs-header .case-hero {
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: flex-start;
+  padding: 52px 0 88px;
+  background: none;
+}
+.cs-header .case-hero__eyebrow {
+  font-family: var(--text); font-size: 15px; line-height: 24px; font-weight: 600;
+  letter-spacing: 0; text-transform: none; color: var(--plum); opacity: 1; margin: 0;
+}
+.cs-header .case-hero__title {
+  font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 78px;
+  letter-spacing: -0.03em; color: var(--ink); max-width: 1130px; margin: 0;
+}
+.cs-header .case-hero__company,
+.cs-header .case-hero__sub {
+  font-family: var(--text); font-size: 20px; line-height: 32px; font-weight: 400;
+  letter-spacing: 0; text-transform: none; color: var(--ink); opacity: 1; max-width: 720px; margin: 0;
+}
+
+/* ─── Page grid ─── */
+.page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  column-gap: var(--col-gap);
+  width: 100%;
+  max-width: calc(1248px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 64px var(--gutter) var(--block-y);
+  background: none;
+}
+
+/* Text blocks: no boxed backgrounds, generous vertical rhythm */
+.section-full,
+.section-full--alt,
+.annotated-section {
+  width: 100%;
+  padding: var(--block-y) 0;
+  background: none;
+}
+.section-half {
+  width: calc(50% - var(--col-gap) / 2);
+  min-height: 0;
+  padding: var(--block-y) 0;
+  background: none;
+}
+.section-half--gray { background: none; }
+
+/* A "gray" full-width section becomes a full-bleed tinted band, like the homepage's Thimble band */
+.section-full--gray {
+  background: var(--teal-pale);
+  box-shadow: 0 0 0 100vmax var(--teal-pale);
+  clip-path: inset(0 -100vmax);
+  margin: var(--block-y) 0;
+}
+
+/* ─── Image blocks: tinted, rounded panels with shadowed images ─── */
+.section-image,
+.section-placeholder,
+.design-img-col,
+.split-col {
+  width: calc(50% - var(--col-gap) / 2);
+  flex: 0 0 calc(50% - var(--col-gap) / 2) !important;
+  margin: var(--block-y) 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--grey-pale);
+  box-shadow: none;
+}
+.section-image.section-half--gray,
+.section-placeholder.section-half--gray { background: var(--grey-pale); }
+.section-image--phone,
+.design-img-col { background: var(--teal-pale); }
+.split-col > div { background: var(--plum-pale) !important; border-radius: 12px; }
+
+.section-image--phone img,
+.design-img-col img { border-radius: 8px; box-shadow: var(--shadow); }
+.design-img-col { padding: 40px; }
+
+.section-image-full {
+  width: 100%;
+  margin: 8px 0 var(--block-y);
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--grey-pale);
+}
+.section-gif-full {
+  width: 100%;
+  margin: 8px 0 var(--block-y);
+  border-radius: 12px;
+  background: var(--ink);
+}
+
+/* Some blocks carry inline side padding or grey fills from the old layout */
+.section-half,
+.section-full:not([style*="background"]) { padding-left: 0 !important; padding-right: 0 !important; }
+.section-full[style*="background"] {
+  background: var(--teal-pale) !important;
+  border-radius: 12px;
+  margin: var(--block-y) 0;
+}
+.split-col { background: var(--plum-pale) !important; }
+.section-placeholder:not([style*="#fff"]) { background: var(--grey-pale) !important; }
+.section-placeholder--full { width: 100%; flex: 0 0 100% !important; }
+
+.section-divider { width: 100%; height: 1px; background: var(--rule); margin: 16px 0; }
+
+.feature-video { border-radius: 12px; box-shadow: var(--shadow); }
+
+/* ─── Type ─── */
+.section-label {
+  font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 40px;
+  letter-spacing: -0.015em; color: var(--ink); margin-bottom: 20px;
+}
+.section-sublabel {
+  font-family: var(--text); font-size: 15px; line-height: 24px; font-weight: 600;
+  letter-spacing: 0; text-transform: none; color: var(--plum);
+  margin: 28px 0 8px;
+}
+.section-label + .section-sublabel,
+.section-sublabel:first-child { margin-top: 0; }
+.section-body {
+  font-family: var(--text); font-size: 17px; line-height: 28px; color: var(--body);
+  max-width: 720px; margin-bottom: 16px;
+}
+.section-body:last-child { margin-bottom: 0; }
+.section-body strong, .content-list strong { color: var(--ink); }
+.content-list li {
+  font-family: var(--text); font-size: 17px; line-height: 28px; color: var(--body); max-width: 720px;
+}
+.content-list li::before { color: var(--plum); }
+
+/* ─── Metrics: big plum numbers, as in the homepage results ─── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+  margin-top: 8px;
+}
+.metric-card {
+  min-width: 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  padding: 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.metric-card__value {
+  font-family: var(--display); font-weight: 700; font-size: 60px; line-height: 62px;
+  letter-spacing: -0.03em; color: var(--plum); margin: 0;
+}
+.metric-card__label { font-family: var(--text); font-size: 15px; line-height: 24px; font-weight: 600; color: var(--body); }
+
+/* ─── Numbered callouts: filled circles, as on the homepage feature ─── */
+.annotated-section { gap: 48px; }
+.ann p { font-size: 15px; line-height: 24px; color: var(--ink); padding-top: 1px; }
+.ann-badge {
+  width: 26px; height: 26px; border: 0; border-radius: 13px;
+  background: var(--ink); color: var(--white);
+  font-family: var(--text); font-size: 15px; font-weight: 600;
+}
+.mockup-col { background: var(--teal-pale); border-radius: 12px; padding: 40px; }
+.mockup-col img { border: 0 !important; border-radius: 8px !important; box-shadow: var(--shadow); }
+.origins-diagram { align-self: stretch; align-items: center; background: var(--plum-pale); border-radius: 12px; padding: 48px 32px; }
+
+/* ─── HSA workflow page components ─── */
+.flow-band { padding: 48px 0 8px; background: none; }
+.flow-band__letter { width: 34px; height: 34px; border-radius: 17px; background: var(--ink); font-size: 15px; }
+.flow-band__title { font-family: var(--display); font-size: 26px; line-height: 32px; letter-spacing: -0.01em; color: var(--ink); }
+.flow-band__intro { font-size: 17px; line-height: 28px; color: var(--body); }
+.screen-row, .screen-row:nth-of-type(even) { padding: 28px 0; background: none; }
+.screen-copy__title { font-family: var(--display); font-size: 22px; line-height: 28px; color: var(--ink); }
+.screen-copy__body { font-size: 15px; line-height: 25px; color: var(--body); }
+.screen-copy__note { border-left-color: var(--teal); }
+.screen-copy__insight { background: var(--plum-pale); border-radius: 8px; }
+.screen-copy__insight-label { color: var(--plum); }
+.screen-frame { background: var(--teal-pale); border: 0; border-radius: 12px; }
+
+/* ─── Return link and footer ─── */
+.cs-return { width: 100%; padding: var(--block-y) 0 0; }
+.cs-btn {
+  display: inline-flex; align-items: center; padding: 13px 26px;
+  border: 2px solid var(--plum); border-radius: 999px; background: var(--plum); color: var(--white);
+  font-family: var(--text); font-weight: 700; font-size: 16px; line-height: 22px; white-space: nowrap;
+  transition: background .15s, border-color .15s;
+}
+.cs-btn:hover { background: var(--ink); border-color: var(--ink); }
+
+.cs-footer { background: var(--teal); padding: 112px 0 64px; color: var(--ink); }
+.cs-footer-mail {
+  display: inline-block; word-break: break-word;
+  font-family: var(--display); font-weight: 700; font-size: 48px; line-height: 54px; letter-spacing: -0.02em; color: var(--ink);
+}
+.cs-footer-mail:hover { color: var(--plum); }
+.cs-footer-links { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 40px 0 0; padding: 0; list-style: none; }
+.cs-footer-links a { font-weight: 600; font-size: 15px; line-height: 24px; color: var(--ink); }
+.cs-footer-links a:hover { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ─── Tablet ─── */
+@media (max-width: 1200px) {
+  :root { --gutter: 48px; --col-gap: 40px; }
+  .cs-header .case-hero__title { font-size: 60px; line-height: 66px; }
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 900px) {
+  :root { --gutter: 20px; --block-y: 40px; }
+
+  .cs-nav { height: 64px; }
+  .cs-brand img { width: 32px; height: 32px; }
+  .cs-menu-btn { display: block; }
+  .cs-nav-links {
+    display: none; position: absolute; top: 64px;
+    left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter));
+    flex-direction: column; gap: 0; background: var(--teal);
+    padding: 8px var(--gutter) 16px; border-bottom: 1px solid var(--rule); z-index: 10;
+  }
+  .cs-nav-links.is-open { display: flex; }
+  .cs-nav-links a { display: block; padding: 12px 0; }
+
+  .cs-header .case-hero { padding: 32px 0 56px; gap: 16px; }
+  .cs-header .case-hero__title { font-size: 42px; line-height: 47px; }
+  .cs-header .case-hero__company,
+  .cs-header .case-hero__sub { font-size: 17px; line-height: 28px; }
+
+  .page { padding-top: 32px; }
+  .section-half,
+  .section-image,
+  .section-placeholder,
+  .design-img-col,
+  .split-col { width: 100%; flex: 0 0 100% !important; }
+  .section-image, .section-placeholder, .design-img-col, .split-col { margin: 8px 0 var(--block-y); }
+  .design-img-col { padding: 20px; }
+  .section-full[style*="background"] { padding: 24px !important; flex-direction: column !important; }
+
+  .section-label { font-size: 26px; line-height: 31px; }
+  .section-body, .content-list li { font-size: 16px; line-height: 26px; }
+  .metric-card__value { font-size: 44px; line-height: 46px; }
+
+  .annotated-section { padding: var(--block-y) 0; }
+  .mockup-col { padding: 16px; }
+  .screen-row, .screen-row:nth-of-type(even) { padding: 24px 0; }
+  .flow-band { padding: 36px 0 4px; }
+
+  .cs-footer { padding: 72px 0 48px; }
+  .cs-footer-mail { font-size: 22px; line-height: 27px; }
+  .cs-footer-links { margin-top: 28px; gap: 14px 20px; }
+}
+
+/* Old red accent labels become the homepage plum */
+.feedback-group__persona,
+[style*="#fe204a"] { color: var(--plum) !important; }
+
+/* A heading that follows body copy inside the same block needs room above it */
+.section-body + .section-label,
+.content-list + .section-label,
+.metrics-grid + .section-label { margin-top: 64px; }
