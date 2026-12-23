@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>Portfolio: Matthew Barton</title>
   <meta content="Portfolio Matthew Barton" property="og:title">
-  <meta name="description" content="Matthew Barton, senior UX designer in Durham, NC. I build tools that solve real problems and are easy to use.">
+  <meta name="description" content="Matthew Barton, a UX / product designer in Durham, NC. I design products for measurable outcomes that are human, relatable and easy to use.">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
   <link href="images/webclip.png" rel="apple-touch-icon">
@@ -239,11 +239,11 @@
         </ul>
       </nav>
 
-      <h1 class="t-display">I build tools that solve real problems and are easy to use.</h1>
+      <h1 class="t-display">I transform puzzles into patterns as a UX / product designer.</h1>
 
       <div class="hero-row">
         <div class="hero-intro">
-          <p class="t-lead">I'm Matthew Barton, a senior UX designer in Durham, NC. I spent five years at Blackbaud, then built Thimble, an AI app.</p>
+          <p class="t-lead">Hi, my name is Matthew and I live and work in Durham, North Carolina. I design products for measurable outcomes that are human, relatable and easy to use.</p>
           <div class="actions">
             <a class="btn btn--primary" href="#case-studies">Case studies</a>
             <a class="btn btn--secondary" href="Matthew-Barton-resume-2026.pdf">Resume</a>
@@ -354,6 +354,115 @@
           <a class="btn btn--secondary" href="https://withthimble.com">Visit Thimble</a>
         </div>
         <img class="thimble-img" src="images/home/thimble.png" width="2400" height="1560" alt="Thimble home page: Get a second opinion before the hard conversation">
+      </div>
+    </section>
+
+    <!-- Open-source tools -->
+    <style>
+      .oss-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 56px; }
+      .oss-head .t-lead { max-width: 720px; }
+      .oss-feature { display: grid; grid-template-columns: 715fr 501fr; gap: 48px; align-items: center; margin-bottom: 72px; }
+      .oss-feature .panel { background: var(--plum-pale); aspect-ratio: 715 / 460; }
+      .oss-feature .panel img { width: 88%; left: 6%; top: 8%; }
+      .oss-text { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+      .oss-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tag { font-size: 13px; line-height: 20px; font-weight: 600; color: var(--ink); background: var(--grey-pale); border-radius: 999px; padding: 3px 12px; }
+      .oss-links { display: flex; gap: 20px; }
+      .oss .t-link { text-decoration: none; }
+      .oss .t-link:hover { text-decoration: underline; }
+      .oss-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 24px; }
+      .oss-card { display: flex; flex-direction: column; gap: 18px; }
+      .oss-card .panel { height: 280px; background: var(--grey-pale); }
+      .oss-card .panel > img { width: 88%; left: 6%; top: 32px; }
+      .oss-card .t-body { color: var(--body); }
+      .oss-card-text { display: flex; flex-direction: column; gap: 8px; }
+      .oss-card-text .oss-links { margin-top: 4px; }
+      .oss-card h3 a:hover { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
+      .mock { position: absolute; inset: 24px; background: var(--white); border-radius: 8px; box-shadow: var(--shadow); padding: 16px; font-size: 12px; line-height: 18px; color: var(--ink); display: flex; flex-direction: column; gap: 8px; }
+      .mock-row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 6px; background: var(--grey-pale); }
+      .mock-row b { font-weight: 700; }
+      .score { color: var(--plum); font-weight: 700; }
+      .mock--term { background: #1f1a22; color: #e8e2ea; font-family: ui-monospace, Menlo, monospace; justify-content: center; }
+      .key { display: inline-block; border: 1px solid #8d7d91; border-radius: 4px; padding: 0 6px; }
+      @media (max-width: 900px) {
+        .oss-head { margin-bottom: 32px; }
+        .oss-feature { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; }
+        .oss-grid { grid-template-columns: 1fr 1fr; gap: 36px 16px; }
+        .oss-card .panel { height: 200px; }
+      }
+    </style>
+    <section class="section oss" id="open-source">
+      <div class="wrap">
+        <div class="oss-head">
+          <h2 class="t-h2">Open-source tools I've built</h2>
+          <p class="t-lead">Small tools I designed and built with AI, each for a problem I kept running into. All of them are free on GitHub.</p>
+        </div>
+
+        <article class="oss-feature">
+          <a class="panel" href="html/fact-label-for-ai-agents.html" aria-label="factlabel case study">
+            <img src="images/home/factlabel.png" alt="factlabel flagging a false claim in an AI-written report">
+          </a>
+          <div class="oss-text">
+            <div class="oss-meta"><span class="tag">Python</span><span class="tag">Apache-2.0</span></div>
+            <h3 class="t-h3">factlabel</h3>
+            <p class="t-body">A nutrition label for AI-written content. It checks what an AI agent says about data against the data itself, blocks claims that don't hold up, and shows readers what was checked.</p>
+            <div class="oss-links">
+              <a class="t-link" href="html/fact-label-for-ai-agents.html">Read the case study</a>
+              <a class="t-link" href="https://github.com/generallymatthew/factlabel">View on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="oss-grid">
+          <article class="oss-card">
+            <a class="panel" href="https://game.withthimble.com" tabindex="-1" aria-hidden="true" style="background: var(--teal-pale)"><img src="images/home/thimble-game.jpg" alt="Thimble game home screen: get your new team through a tense meeting, with the mission checklist and the team"></a>
+            <div class="oss-card-text">
+              <h3 class="t-h4"><a href="https://game.withthimble.com">Thimble: the game</a></h3>
+              <p class="t-body">A meeting simulation with AI teammates. You lead your first meeting, the team starts arguing, and you have to help them agree.</p>
+              <div class="oss-links"><a class="t-link" href="https://game.withthimble.com">Play the game</a><a class="t-link" href="https://github.com/generallymatthew/thimble-game">View on GitHub</a></div>
+            </div>
+          </article>
+          <article class="oss-card">
+            <a class="panel" href="https://generallymatthew.github.io/gridful-font/" tabindex="-1" aria-hidden="true"><img src="images/home/gridful-font.jpg" alt="Gridful Font: a poster reading TEXT GOES HERE in a grid-built pixel font"></a>
+            <div class="oss-card-text">
+              <h3 class="t-h4"><a href="https://generallymatthew.github.io/gridful-font/">Gridful Font</a></h3>
+              <p class="t-body">Paint a pixel font cell by cell on a typographic grid and export a printable poster.</p>
+              <div class="oss-links"><a class="t-link" href="https://generallymatthew.github.io/gridful-font/">Try it</a><a class="t-link" href="https://github.com/generallymatthew/gridful-font">View on GitHub</a></div>
+            </div>
+          </article>
+          <article class="oss-card">
+            <a class="panel" href="https://github.com/generallymatthew/search-party" tabindex="-1" aria-hidden="true"><div class="mock">
+              <div class="mock-row"><span><b>Senior UX Designer</b><br>Remote</span><span class="score">94%</span></div>
+              <div class="mock-row"><span><b>Product Designer, AI</b><br>Durham, NC</span><span class="score">88%</span></div>
+              <div class="mock-row"><span><b>UX Lead</b><br>Hybrid</span><span class="score">71%</span></div>
+            </div></a>
+            <div class="oss-card-text">
+              <h3 class="t-h4"><a href="https://github.com/generallymatthew/search-party">Search Party</a></h3>
+              <p class="t-body">A job search agent that checks 10+ boards daily and ranks each role against your resume.</p>
+              <div class="oss-links"><a class="t-link" href="https://github.com/generallymatthew/search-party">View on GitHub</a></div>
+            </div>
+          </article>
+          <article class="oss-card">
+            <a class="panel" href="https://github.com/generallymatthew/voice-to-text-app" tabindex="-1" aria-hidden="true"><div class="mock mock--term">
+              <div>Hold <span class="key">Right ⌥</span> to talk</div>
+              <div>● recording…</div>
+              <div>→ pasted into Terminal</div>
+            </div></a>
+            <div class="oss-card-text">
+              <h3 class="t-h4"><a href="https://github.com/generallymatthew/voice-to-text-app">Voice to Claude</a></h3>
+              <p class="t-body">Push-to-talk dictation that runs fully offline and pastes into any window.</p>
+              <div class="oss-links"><a class="t-link" href="https://github.com/generallymatthew/voice-to-text-app">View on GitHub</a></div>
+            </div>
+          </article>
+          <article class="oss-card">
+            <a class="panel" href="https://generallymatthew.github.io/paddleball/" tabindex="-1" aria-hidden="true"><img src="images/home/paddle-ball.jpg" alt="Gyro Paddle Ball: a wooden paddle with the ball in flight on its elastic string"></a>
+            <div class="oss-card-text">
+              <h3 class="t-h4"><a href="https://generallymatthew.github.io/paddleball/">Gyro Paddle Ball</a></h3>
+              <p class="t-body">A paddle-ball game you play by flicking your phone. The motion sensors read your swing and tell you if the paddle was level.</p>
+              <div class="oss-links"><a class="t-link" href="https://generallymatthew.github.io/paddleball/">Play it</a><a class="t-link" href="https://github.com/generallymatthew/paddleball">View on GitHub</a></div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
